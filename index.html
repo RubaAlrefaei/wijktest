@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WijkKledingkast: geef kleding weg of haal gratis kleding op in jouw buurt. Vrijwilligers welkom.">
+  <title>WijkKledingkast</title>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+
+
+<body>
+  <!-- =========================
+    HEADER (sticky)
+  ========================= -->
+
+
+
+
+  <header class="site-header" role="banner">
+  <div class="container header__inner">
+    <a class="brand" href="#home">
+      <img class="brand__logo" src="images/logo.ams.png" alt="Logo Gemeente Amsterdam">
+      <span class="brand__name">WijkKledingkast</span>
+    </a>
+
+    <!-- Mobile menu toggle -->
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="Menu openen"
+      aria-expanded="false"
+      aria-controls="site-nav"
+    >
+      <img src="images/menu.png" alt="" class="nav-toggle__icon">
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Hoofdnavigatie">
+      <a href="#werk">Hoe werkt het</a>
+      <a href="#vrijwilligers">Vrijwilligers</a>
+      <a href="#formulier">Aanmelden</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Backdrop for mobile nav -->
+    <div class="nav-backdrop" aria-hidden="true"></div>
+  </div>
+</header>
+
+
+
+
+
+  
+
+  <main id="main">
+    <!-- =========================
+      HERO
+    ========================= -->
+    <section id="home" class="hero" aria-label="Introductie">
+
+      
+
+      <div class="container hero__inner hero__panel">
+        <p class="kicker">Kleding delen in de wijk</p>
+
+        <h1 class="hero__title">
+          Geef kleding weg of haal gratis nieuwe items op
+        </h1>
+
+        <p class="hero__lead">
+          Ontdek de kledingkast bij jou in de buurt. Doneer kleding die je niet meer draagt,
+          of neem iets mee dat je goed kunt gebruiken.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#werk">Zo werkt het</a>
+          <a class="btn btn--ghost" href="#formulier">Aanmelden als vrijwilliger</a>
+        </div>
+
+        <div class="postcoderow">
+          <form class="postcode" action="#" method="get" aria-label="Zoek de wijkkledingkast bij jou in de buurt">
+            <label class="sr-only" for="postcode">Typ je postcode</label>
+            <input
+              id="postcode"
+              name="postcode"
+              inputmode="text"
+              autocomplete="postal-code"
+              placeholder="Typ hier je postcode…"
+            >
+            <button class="btn btn--accent" type="submit">Zoeken</button>
+          </form>
+
+          <p class="hint">Tip: je kunt ook zonder zoeken langsgaan en kijken wat er hangt.</p>
+        </div>
+      </div>
+
+      <div class="hero__bg" aria-hidden="true"></div>
+    </section>
+
+    <!-- =========================
+      HOE WERKT HET
+    ========================= -->
+    <section id="werk" class="section section--light" aria-label="Hoe werkt het">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title">Hoe werkt de WijkKledingkast?</h2>
+          <p class="section__subtitle">
+            Simpel, laagdrempelig en voor iedereen in de buurt.
+          </p>
+        </header>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <h3 class="card__title">1. Doneer kleding</h3>
+            <p class="card__text">
+              Stop schone kleding in de container bij de wijkkledingkast.
+              Kleding die nog goed is, krijgt een tweede leven.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card__title">2. Kies gratis iets uit</h3>
+            <p class="card__text">
+              Kom langs en pak wat je nodig hebt. Zo maken we hergebruik normaal
+              en verminderen we verspilling.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 class="card__title">3. Samen houden we het netjes</h3>
+            <p class="card__text">
+              Vrijwilligers wassen, sorteren en hangen de kleding overzichtelijk op.
+              Zo blijft de kast schoon en prettig voor iedereen.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--kleding" aria-label="Impressie kleding">
+      <div class="section-kleding__image" role="img" aria-label="Kleding in de wijkkledingkast"></div>
+    </section>
+
+    <!-- =========================
+      VRIJWILLIGERSWERK
+    ========================= -->
+    <section id="vrijwilligers" class="section section--dark" aria-label="Vrijwilligerswerk">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title section__title--invert">Vrijwilligerswerk</h2>
+          <p class="section__subtitle section__subtitle--invert">
+            Help mee om de wijkkledingkast mooier, schoner en overzichtelijk te houden.
+          </p>
+        </header>
+
+        <div class="split">
+          <article class="panel">
+            <h3 class="panel__title">Wat ga je doen?</h3>
+            <ul class="list">
+              <li>Kleding uit de container halen (je bepaalt zelf hoeveel je meeneemt).</li>
+              <li>Wassen en sorteren (dames/heren/kinderen of op maat).</li>
+              <li>Netjes ophangen zodat iedereen makkelijk kan zoeken.</li>
+            </ul>
+
+            <div class="note" role="note">
+              <strong>Vergoeding:</strong> €5 tegoedbon voor schoonmaakmiddelen.
+            </div>
+          </article>
+
+          <article class="panel">
+            <h3 class="panel__title">Voor wie is het?</h3>
+            <p class="panel__text">
+              Voor iedereen die graag praktisch helpt en het fijn vindt om iets goeds te doen
+              voor de buurt. Je hoeft geen ervaring te hebben — alleen een beetje tijd en zorg.
+            </p>
+
+            <p class="panel__text">
+              Je kunt je direct aanmelden via het formulier hieronder. We nemen daarna snel contact met je op.
+            </p>
+
+            <div class="panel__actions">
+              <a class="btn btn--accent" href="#formulier">Aanmelden</a>
+              <a class="btn btn--ghost btn--ghost-invert" href="#contact">Contact</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+      FORMULIER
+    ========================= -->
+    <section id="formulier" class="section section--light" aria-label="Aanmeldformulier">
+      <div class="container">
+        <header class="section__header">
+          <h2 class="section__title">Aanmelden als vrijwilliger</h2>
+          <p class="section__subtitle">
+            Vul je gegevens in. Wij nemen zo snel mogelijk contact met je op.
+          </p>
+        </header>
+
+        <form class="form" action="#" method="post" aria-label="Aanmeldformulier vrijwilliger">
+          <fieldset class="form__fieldset">
+            <legend class="form__legend">Persoonlijke gegevens</legend>
+
+            <div class="form__grid">
+              <div class="field">
+                <label for="naam">Naam</label>
+                <input id="naam" name="naam" type="text" autocomplete="name" required>
+              </div>
+
+              <div class="field">
+                <label for="telefoon">Telefoon</label>
+                <input id="telefoon" name="telefoon" type="tel" autocomplete="tel">
+              </div>
+
+              <div class="field field--full">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+
+              <div class="field field--full">
+                <label for="bericht">Korte toelichting (optioneel)</label>
+                <textarea id="bericht" name="bericht" rows="4" placeholder="Bijv. welke dagen/tijden passen goed?"></textarea>
+              </div>
+            </div>
+
+            <div class="form__actions">
+              <button class="btn btn--primary" type="submit">Versturen</button>
+              <p class="form__hint">Door te versturen ga je akkoord dat we contact met je opnemen.</p>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================
+      CONTACT
+    ========================= -->
+    <section id="contact" class="contact" aria-label="Contact">
+      <div class="container contact__inner">
+        <header class="contact__header">
+          <h2 class="contact__title">Contact</h2>
+          <p class="contact__subtitle">
+            Vragen of klachten? Neem gerust contact op.
+          </p>
+        </header>
+
+        <div class="contact__grid">
+          <article class="contact-card">
+            <h3 class="contact-card__title">Telefoon</h3>
+            <p class="contact-card__text">
+              <a href="tel:+316548898" class="contact-link">06 548898</a>
+            </p>
+          </article>
+
+          <article class="contact-card">
+            <h3 class="contact-card__title">E-mail</h3>
+            <p class="contact-card__text">
+              <a href="mailto:kledingkast@gmail.com" class="contact-link">kledingkast@gmail.com</a>
+            </p>
+          </article>
+
+          <article class="contact-card">
+            <h3 class="contact-card__title">Klachten</h3>
+            <p class="contact-card__text">
+              <a href="tel:+316432546" class="contact-link">06 432546</a>
+            </p>
+          </article>
+
+          <article class="contact-card">
+            <h3 class="contact-card__title">Website</h3>
+            <p class="contact-card__text">
+              <a href="#" class="contact-link">kledinkkast.nl</a>
+            </p>
+          </article>
+        </div>
+
+        <p class="contact__footnote">
+          Samen houden we de wijkkledingkast netjes en toegankelijk.
+        </p>
+      </div>
+
+      <div class="contact__bg" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Footer">
+    <div class="container">
+      <p>© WijkKledingkast — voor en door de buurt</p>
+    </div>
+  </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script src="script/script.js"></script>
+<!-- FIX: script.js zit in dezelfde map als wijk.html -->
+</body>
+</html>

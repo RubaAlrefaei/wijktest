@@ -1,0 +1,947 @@
+/* ========================================================= */
+/* 01) BASIS / RESET                                          */
+/* ========================================================= */
+
+*,
+*::before,
+*::after { box-sizing: border-box; } /* Voorkomt rare breedte/padding berekeningen */
+
+html { scroll-behavior: smooth; } /* Smooth scroll naar anchors */
+
+body {
+  margin: 0; /* Verwijdert standaard marge */
+  color: #0b0b0b; /* Basis tekstkleur */
+  background: #ffffff; /* Basis achtergrond */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; /* Moderne font stack */
+  line-height: 1.6; /* Leesbare regelafstand */
+}
+
+img { max-width: 100%; display: block; } /* Responsieve afbeeldingen + geen inline gaps */
+
+a { color: inherit; text-decoration: none; } /* Links erven kleur, geen underline standaard */
+a:hover { text-decoration: underline; } /* Hover: underline voor herkenbaarheid */
+
+/* Toegankelijke focus ring (keyboard) */
+:focus-visible {
+  outline: 3px solid #FFD600; /* Duidelijke focus kleur (geel) */
+  outline-offset: 3px; /* Afstand tot element */
+}
+
+/* Screenreader-only helper */
+.sr-only {
+  position: absolute; /* Uit normale flow */
+  width: 1px; height: 1px; /* Klein */
+  padding: 0; margin: -1px; /* Onzichtbaar */
+  overflow: hidden; /* Verbergen */
+  clip: rect(0, 0, 0, 0); /* Clip */
+  white-space: nowrap; /* Geen wrap */
+  border: 0; /* Geen rand */
+}
+
+/* ========================================================= */
+/* 02) DESIGN TOKENS                                          */
+/* ========================================================= */
+
+:root{
+  --ams-green: #006E3B; /* Amsterdam groen */
+  --ams-green-2: #46B275; /* Lichter groen */
+  --ams-red: #EC0000; /* Amsterdam rood (indien gebruikt) */
+
+  --brand-purple: #5b21a5; /* Jouw paars voor hover/focus in mobile menu */
+  --brand-yellow: #FFD600; /* Jouw geel voor mobile menu tekst */
+
+  --ink: #0b0b0b; /* Donkere tekst */
+  --muted: #4b5563; /* Subtiele tekst */
+  --surface: #ffffff; /* Basis wit */
+  --surface-2: #f6f7f8; /* Lichtgrijs */
+
+  --radius: 16px; /* Border radius */
+  --radius-sm: 12px; /* Kleinere radius */
+  --shadow: 0 10px 30px rgba(0,0,0,.08); /* Zachte schaduw */
+  --shadow-strong: 0 18px 45px rgba(0,0,0,.14); /* Sterkere schaduw */
+
+  --container: 1100px; /* Max content breedte */
+  --gutter: clamp(16px, 3vw, 28px); /* Responsieve zij-padding */
+}
+
+/* ========================================================= */
+/* 03) LAYOUT HELPERS                                         */
+/* ========================================================= */
+
+.container{
+  width: min(var(--container), 100% - (var(--gutter) * 2)); /* Max breedte + gutter */
+  margin-inline: auto; /* Centreert container */
+}
+
+.section{
+  padding: clamp(44px, 6vw, 88px) 0; /* Responsieve section padding */
+}
+
+.section__header{
+  margin-bottom: clamp(18px, 3vw, 28px); /* Ruimte onder header */
+  max-width: 70ch; /* Leesbare line-length */
+}
+
+.section__title{
+  margin: 0 0 8px; /* Titel spacing */
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem); /* Responsieve titelgrootte */
+  letter-spacing: -0.02em; /* Compacte look */
+}
+
+.section__subtitle{
+  margin: 0; /* Geen extra ruimte */
+  color: var(--muted); /* Subtiele kleur */
+  font-size: clamp(1rem, 1.3vw, 1.08rem); /* Responsieve tekstgrootte */
+}
+
+.section--light{ background: var(--surface); } /* Licht thema */
+.section--dark{ background: #0a0f0c; color: #f2f5f3; } /* Donker thema */
+
+.section__title--invert{ color: #ffffff; } /* Witte titel op donker */
+.section__subtitle--invert{ color: rgba(255,255,255,.78); } /* Subtiele witte tekst */
+
+/* ========================================================= */
+/* 04) HEADER + NAV                                           */
+/* ========================================================= */
+
+.site-header{
+  position: sticky; /* Sticky header */
+  top: 0; /* Bovenaan */
+  z-index: 50; /* Boven content */
+  background: rgba(255,255,255,.88); /* Semi transparant */
+  backdrop-filter: blur(10px); /* Glas effect */
+  border-bottom: 1px solid rgba(0,0,0,.08); /* Subtiele rand */
+}
+
+.header__inner{
+  display: flex; /* Flex layout */
+  align-items: center; /* Verticaal centreren */
+  justify-content: space-between; /* Logo links, nav rechts */
+  gap: 16px; /* Ruimte tussen items */
+  padding: 12px 0; /* Binnenruimte */
+}
+
+.brand{
+  display: inline-flex; /* Logo + naam naast elkaar */
+  align-items: center; /* Verticaal centreren */
+  gap: 10px; /* Afstand logo/tekst */
+  font-weight: 800; /* Sterke merknaam */
+  letter-spacing: -0.01em; /* Compact */
+}
+
+.brand__logo{
+  width: 50px; /* Logo breedte */
+  height: 50px; /* Logo hoogte */
+  object-fit: contain; /* Geen vervorming */
+}
+
+.brand__name{
+  font-size: 1.15rem; /* Merknaam grootte */
+  white-space: nowrap; /* Niet afbreken */
+}
+
+/* Desktop nav */
+.site-nav{
+  display: flex; /* Desktop inline */
+  align-items: center; /* Verticale align */
+  gap: clamp(10px, 2vw, 22px); /* Responsieve spacing */
+}
+
+.site-nav a{
+  padding: 8px 10px; /* Klikgebied */
+  border-radius: 999px; /* Pill */
+  font-weight: 650; /* Semi-bold */
+  text-decoration: none; /* Geen underline */
+}
+
+.site-nav a:hover{
+  background: rgba(0,110,59,.08); /* Subtiele hover */
+  text-decoration: none; /* Geen underline */
+}
+
+
+
+
+
+/* Zorg dat hidden ook echt niet zichtbaar is */
+.nav-backdrop[hidden]{ display: none; } /* Backdrop verbergen wanneer hidden */
+
+/* Body scroll lock wanneer menu open is */
+body.is-menu-open{ overflow: hidden; } /* Voorkomt scroll achter menu */
+
+/* ========================================================= */
+/* 04A) MOBILE MENU (panel + centered links)                  */
+/* ========================================================= */
+
+@media (max-width: 740px){
+
+  
+  /* Mobile: nav is standaard verborgen */
+  .site-nav{
+    display: none; /* Verberg nav totdat open */
+  }
+
+  
+
+  
+
+  /* Hover/focus: paars bg + geel tekst */
+  .site-nav.is-open a:hover,
+  .site-nav.is-open a:focus-visible{
+    background: var(--brand-purple); /* Paars achtergrond */
+    color: var(--brand-yellow); /* Geel tekst */
+    text-decoration: none; /* Geen underline */
+  }
+}
+
+/* ========================================================= */
+/* 05) HERO (kleding.png scherp + opacity 0.75 + tekst blok) */
+/* ========================================================= */
+
+.hero{
+  position: relative; /* Nodig voor absolute bg */
+  padding: clamp(44px, 7vw, 96px) 0; /* Responsieve padding */
+  overflow: hidden; /* Voorkomt overflow van bg */
+  background: linear-gradient(180deg, rgba(0,110,59,.18), rgba(255,255,255,1) 60%); /* Jouw hero basis */
+}
+
+/* Tekst container boven bg */
+.hero__inner{
+  position: relative; /* Z-index mogelijk */
+  z-index: 2; /* Boven achtergrond */
+  max-width: 75ch; /* Leesbare breedte */
+}
+
+/* BLOK/CONTAINER achter tekst (zoals jij had) */
+.hero__panel{
+  background: rgba(255,255,255,.82); /* Wit blok, semi transparant */
+  border: 1px solid rgba(0,0,0,.08); /* Subtiele rand */
+  border-radius: var(--radius); /* Ronde hoeken */
+  box-shadow: var(--shadow); /* Zachte schaduw */
+  padding: clamp(16px, 3vw, 26px); /* Responsieve padding */
+}
+
+
+
+/* Extra overlay om tekst altijd leesbaar te houden (zonder blur) */
+.hero__bg::after{
+  content: ""; /* Pseudo element */
+  position: absolute; /* Over de afbeelding */
+  inset: 0; /* Volledig */
+  background: linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,.55)); /* Leesbaarheid laag */
+}
+
+.kicker{
+  margin: 0 0 10px; /* Spacing */
+  font-weight: 800; /* Sterk */
+  text-transform: uppercase; /* Uppercase */
+  letter-spacing: .12em; /* Ruimte tussen letters */
+  font-size: .85rem; /* Klein */
+  color: rgba(0,0,0,.70); /* Subtiele kleur */
+}
+
+.hero__title{
+  margin: 0 0 10px; /* Spacing */
+  font-size: clamp(2rem, 4.5vw, 3.2rem); /* Responsief */
+  line-height: 1.05; /* Compact */
+  letter-spacing: -0.03em; /* Strakker */
+}
+
+.hero__lead{
+  margin: 0 0 18px; /* Spacing */
+  color: rgba(0,0,0,.75); /* Leesbaar */
+  font-size: clamp(1rem, 1.6vw, 1.12rem); /* Responsief */
+}
+
+.hero__actions{
+  display: flex; /* Knoppen naast elkaar */
+  flex-wrap: wrap; /* Op kleine schermen onder elkaar */
+  gap: 12px; /* Ruimte */
+  margin-top: 14px; /* Spacing */
+}
+
+.postcoderow{
+  margin-top: clamp(18px, 3vw, 28px); /* Spacing */
+  padding: 16px; /* Binnenruimte */
+  background: rgba(255,255,255,.75); /* Subtiel blok */
+  border: 1px solid rgba(0,0,0,.08); /* Rand */
+  border-radius: var(--radius); /* Hoeken */
+  box-shadow: var(--shadow); /* Schaduw */
+}
+
+.postcode{
+  display: flex; /* Input + button naast elkaar */
+  gap: 10px; /* Spacing */
+  flex-wrap: wrap; /* Wrap op klein */
+  align-items: center; /* Align */
+}
+
+.postcode input{
+  flex: 1 1 260px; /* Groeit en krimpt */
+  min-height: 44px; /* Tap target */
+  padding: 10px 12px; /* Binnenruimte */
+  border-radius: 12px; /* Hoeken */
+  border: 1px solid rgba(0,0,0,.18); /* Rand */
+  font-size: 1rem; /* Tekstgrootte */
+}
+
+.hint{
+  margin: 10px 0 0; /* Spacing */
+  color: rgba(0,0,0,.65); /* Subtiel */
+  font-size: .95rem; /* Klein */
+}
+
+/* ========================================================= */
+/* 06) BUTTONS                                                */
+/* ========================================================= */
+
+.btn{
+  display: inline-flex; /* Flex knop */
+  align-items: center; /* Verticaal */
+  justify-content: center; /* Horizontaal */
+  min-height: 44px; /* Toegankelijke tap size */
+  padding: 10px 16px; /* Binnenruimte */
+  border-radius: 999px; /* Pill */
+  font-weight: 600; /* Niet te dik */
+  border: 1px solid transparent; /* Basis rand */
+  text-decoration: none; /* Geen underline */
+  cursor: pointer; /* Cursor */
+}
+
+.btn--primary{
+  background: var(--ams-green); /* Groen */
+  color: #fff; /* Wit */
+  box-shadow: var(--shadow); /* Schaduw */
+}
+.btn--primary:hover{
+  filter: brightness(0.95); /* Subtiele hover */
+  text-decoration: none; /* Geen underline */
+}
+
+.btn--accent{
+  background: var(--ams-green-2); /* Lichtgroen */
+  color: #0b0b0b; /* Donker */
+  border-color: rgba(0,0,0,.12); /* Rand */
+}
+.btn--accent:hover{
+  filter: brightness(0.96); /* Subtiele hover */
+  text-decoration: none; /* Geen underline */
+}
+
+.btn--ghost{
+  background: transparent; /* Transparant */
+  border-color: rgba(0,0,0,.22); /* Rand */
+  color: #0b0b0b; /* Donker */
+}
+.btn--ghost:hover{
+  background: rgba(0,110,59,.08); /* Hover background */
+  text-decoration: none; /* Geen underline */
+}
+
+.btn--ghost-invert{
+  border-color: rgba(255,255,255,.35); /* Rand op donker */
+  color: #ffffff; /* Wit */
+}
+.btn--ghost-invert:hover{
+  background: rgba(255,255,255,.10); /* Hover */
+}
+
+/* ========================================================= */
+/* 07) GRID + CARDS                                           */
+/* ========================================================= */
+
+.grid{
+  display: grid; /* Grid layout */
+  gap: clamp(14px, 2.2vw, 22px); /* Spacing */
+}
+
+.grid--3{
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 kolommen */
+}
+
+@media (max-width: 920px){
+  .grid--3{ grid-template-columns: 1fr; } /* 1 kolom */
+}
+
+.card{
+  background: #ffffff; /* Wit */
+  border: 1px solid rgba(0,0,0,.08); /* Rand */
+  border-radius: var(--radius); /* Hoeken */
+  padding: 18px; /* Binnenruimte */
+  box-shadow: var(--shadow); /* Schaduw */
+  position: relative; /* Voor accent */
+  overflow: hidden; /* Netjes */
+}
+
+.card::before{
+  content: ""; /* Accent element */
+  position: absolute; /* Links strook */
+  inset: 0; /* Volledig */
+  border-left: 8px solid rgba(0,110,59,.25); /* Groene strook */
+  pointer-events: none; /* Niet klikbaar */
+}
+
+.card__title{
+  margin: 0 0 6px; /* Spacing */
+  font-size: 1.2rem; /* Grootte */
+  letter-spacing: -0.01em; /* Compact */
+}
+
+.card__text{
+  margin: 0; /* Geen extra */
+  color: rgba(0,0,0,.72); /* Subtiel */
+}
+
+/* ========================================================= */
+/* 08) DARK SECTION PANELS                                    */
+/* ========================================================= */
+
+.split{
+  display: grid; /* Grid */
+  grid-template-columns: 1.1fr .9fr; /* 2 kolommen */
+  gap: clamp(16px, 3vw, 26px); /* Spacing */
+}
+
+@media (max-width: 920px){
+  .split{ grid-template-columns: 1fr; } /* Stack */
+}
+
+.panel{
+  background: rgba(255,255,255,.06); /* Donker panel */
+  border: 1px solid rgba(255,255,255,.14); /* Rand */
+  border-radius: var(--radius); /* Hoeken */
+  padding: clamp(16px, 2.6vw, 22px); /* Padding */
+  box-shadow: var(--shadow-strong); /* Schaduw */
+}
+
+.panel__title{
+  margin: 0 0 10px; /* Spacing */
+  font-size: 1.25rem; /* Grootte */
+  letter-spacing: -0.01em; /* Compact */
+}
+
+.panel__text{
+  margin: 0 0 12px; /* Spacing */
+  color: rgba(255,255,255,.82); /* Tekst */
+}
+
+.list{
+  margin: 0; /* Reset */
+  padding-left: 18px; /* Indent */
+  color: rgba(255,255,255,.85); /* Tekst */
+}
+
+.note{
+  margin-top: 14px; /* Spacing */
+  padding: 12px 14px; /* Padding */
+  background: rgba(70,178,117,.16); /* Subtiel groen */
+  border: 1px solid rgba(70,178,117,.35); /* Rand */
+  border-radius: 12px; /* Hoeken */
+  color: rgba(255,255,255,.92); /* Tekst */
+}
+
+.panel__actions{
+  display: flex; /* Knoppen naast */
+  flex-wrap: wrap; /* Wrap */
+  gap: 12px; /* Spacing */
+  margin-top: 14px; /* Spacing */
+}
+
+/* ========================================================= */
+/* 09) FORMULIER                                              */
+/* ========================================================= */
+
+.form{ margin-top: 8px; } /* Spacing */
+
+.form__fieldset{
+  border: 1px solid rgba(0,0,0,.10); /* Rand */
+  border-radius: var(--radius); /* Hoeken */
+  padding: clamp(16px, 3vw, 22px); /* Padding */
+  box-shadow: var(--shadow); /* Schaduw */
+  background: #fff; /* Wit */
+}
+
+.form__legend{
+  font-weight: 900; /* Bold legend */
+  padding: 0 6px; /* Ruimte */
+}
+
+.form__grid{
+  display: grid; /* Grid */
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 kolommen */
+  gap: 14px; /* Spacing */
+  margin-top: 12px; /* Spacing */
+}
+
+.field--full{ grid-column: 1 / -1; } /* Volledige breedte */
+
+@media (max-width: 740px){
+  .form__grid{ grid-template-columns: 1fr; } /* 1 kolom */
+}
+
+.field label{
+  display: inline-block; /* Label block */
+  font-weight: 700; /* Label gewicht */
+  margin-bottom: 6px; /* Spacing */
+}
+
+.field input,
+.field textarea{
+  width: 100%; /* Vol breed */
+  border-radius: 12px; /* Hoeken */
+  border: 1px solid rgba(0,0,0,.18); /* Rand */
+  padding: 10px 12px; /* Padding */
+  font-size: 1rem; /* Tekst */
+}
+
+.form__actions{
+  display: flex; /* Knop + hint */
+  flex-wrap: wrap; /* Wrap */
+  gap: 12px; /* Spacing */
+  align-items: center; /* Align */
+  margin-top: 14px; /* Spacing */
+}
+
+.form__hint{
+  margin: 0; /* Reset */
+  color: rgba(0,0,0,.65); /* Subtiel */
+  font-size: .95rem; /* Klein */
+}
+
+/* ========================================================= */
+/* 10) CONTACT                                                */
+/* ========================================================= */
+
+.contact{
+  position: relative; /* Voor bg */
+  padding: clamp(52px, 7vw, 96px) 0; /* Padding */
+  overflow: hidden; /* Netjes */
+  background: #0a0f0c; /* Donker */
+  color: #f2f5f3; /* Tekst */
+}
+
+.contact__inner{
+  position: relative; /* Voor layering */
+  z-index: 1; /* Boven bg */
+}
+
+.contact__header{
+  max-width: 70ch; /* Leesbaar */
+  margin-bottom: 18px; /* Spacing */
+}
+
+.contact__title{
+  margin: 0 0 8px; /* Spacing */
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem); /* Responsief */
+  letter-spacing: -0.02em; /* Compact */
+}
+
+.contact__subtitle{
+  margin: 0; /* Reset */
+  color: rgba(255,255,255,.78); /* Subtiel */
+}
+
+.contact__grid{
+  display: grid; /* Grid */
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* 4 kolommen */
+  gap: clamp(12px, 2.2vw, 18px); /* Spacing */
+  margin-top: 18px; /* Spacing */
+}
+
+@media (max-width: 920px){
+  .contact__grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 2 kolommen */
+}
+@media (max-width: 520px){
+  .contact__grid{ grid-template-columns: 1fr; } /* 1 kolom */
+}
+
+.contact-card{
+  background: rgba(255,255,255,.06); /* Subtiel */
+  border: 1px solid rgba(255,255,255,.14); /* Rand */
+  border-radius: var(--radius); /* Hoeken */
+  padding: 16px; /* Padding */
+}
+
+.contact-card__title{
+  margin: 0 0 6px; /* Spacing */
+  font-size: 1.05rem; /* Grootte */
+}
+
+.contact-card__text{
+  margin: 0; /* Reset */
+  color: rgba(255,255,255,.86); /* Subtiel */
+}
+
+.contact-link{
+  color: #ffffff; /* Wit */
+  text-decoration: none; /* Geen underline */
+  font-weight: 800; /* Sterk */
+}
+.contact-link:hover{
+  text-decoration: underline; /* Underline */
+  text-decoration-color: rgba(70,178,117,.9); /* Groen accent */
+}
+
+.contact__footnote{
+  margin: 18px 0 0; /* Spacing */
+  color: rgba(255,255,255,.75); /* Subtiel */
+}
+
+.contact__bg{
+  position: absolute; /* Achtergrond */
+  inset: -40%; /* Groot vlak */
+  background:
+    radial-gradient(700px 450px at 25% 25%, rgba(70,178,117,.35), transparent 60%),
+    radial-gradient(700px 450px at 80% 35%, rgba(0,110,59,.28), transparent 60%),
+    radial-gradient(900px 520px at 40% 95%, rgba(70,178,117,.24), transparent 65%);
+  filter: blur(24px); /* Zachte glow */
+  pointer-events: none; /* Niet klikbaar */
+}
+
+/* ========================================================= */
+/* 11) FOOTER                                                 */
+/* ========================================================= */
+
+.site-footer{
+  padding: 18px 0; /* Padding */
+  border-top: 1px solid rgba(0,0,0,.08); /* Rand */
+  background: #ffffff; /* Wit */
+  color: rgba(0,0,0,.70); /* Subtiel */
+  font-weight: 650; /* Semi-bold */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Zorg dat content altijd boven bg ligt */
+.hero__inner{ 
+  position: relative; /* z-index werkt */
+  z-index: 1;         /* boven bg */
+} /* end .hero__inner */
+
+
+
+
+/* =========================================================
+  HERO (Homepage eerste section)
+  - Houdt je bestaande hero-stijl
+  - Voegt kleding.png als achtergrond toe (duidelijker/scherper)
+  - Zet tekst op een “blok/container” (zoals jij eerder had)
+========================================================= */
+
+.hero{
+  position: relative;               /* Nodig zodat .hero__bg absoluut kan liggen binnen hero */
+  overflow: hidden;                 /* Voorkomt dat background-layer buiten hero uitsteekt */
+  padding: clamp(44px, 7vw, 96px) 0;
+
+  /* Basis hero feel (jouw kleuren blijven leidend) */
+  background: linear-gradient(180deg, rgba(0,110,59,.18), rgba(255,255,255,1) 60%);
+}
+
+/* Tekstcontainer
+   - z-index boven achtergrond
+   - max-width voor goede leesbaarheid
+*/
+.hero__inner{
+  position: relative;               /* Zodat z-index werkt */
+  z-index: 2;                       /* Altijd boven .hero__bg */
+  max-width: 75ch;
+}
+
+/* BLOK achter de hero tekst (zoals jij bedoelt)
+   - Semi-transparant wit zodat achtergrond zichtbaar blijft
+   - Extra padding voor lucht op mobiel
+*/
+.hero__panel{
+  background: rgba(255,255,255,.82); /* Tekst op een “kaart/blok” */
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(16px, 3vw, 26px);
+}
+
+/* Subtle: geen rare randen op kleine schermen */
+@media (max-width: 420px){
+  .hero__panel{
+    padding: 14px;
+  }
+}
+
+/* Achtergrond laag: kleding.png
+   - “scherp en duidelijk”: hogere opacity + geen extra blur overlay
+   - cover + center: geen rare stretch
+   - pointer-events none: achtergrond is niet klikbaar
+*/
+.hero__bg{
+  position: absolute;
+  inset: 0;                          /* Vult hele hero */
+  z-index: 1;                        /* Achter tekst, vóór hero background */
+
+  background-image: url("../images/kleding.png");
+  background-repeat: no-repeat;
+  background-size: cover;            /* Responsief zonder rare stretching */
+  background-position: center;       /* Past op elk scherm */
+
+  opacity: 0.75;                     /* Duidelijker dan 0.12 (scherper zichtbaar) */
+  pointer-events: none;
+}
+
+/* Extra overlay voor leesbaarheid, maar ZONDER de image vaag te maken
+   - dit is alleen een kleurlaag, geen blur
+*/
+.hero__bg::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  /* Licht “wash” zodat tekst altijd leesbaar blijft */
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.35),
+    rgba(255,255,255,.55)
+  );
+}
+
+/* Kicker / titel / tekst (geen redesign, alleen comments)
+   - jouw typografie blijft hetzelfde
+*/
+.kicker{
+  margin: 0 0 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .85rem;
+  color: rgba(0,0,0,.70);
+}
+
+.hero__title{
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.hero__lead{
+  margin: 0 0 18px;
+  color: rgba(0,0,0,.75);
+  font-size: clamp(1rem, 1.6vw, 1.12rem);
+}
+
+/* Actieknoppen: flex-wrap zodat het op iPhone SE netjes blijft */
+.hero__actions{
+  display: flex;
+  flex-wrap: wrap;                   /* Knoppen onder elkaar als het smal wordt */
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* Postcode blok blijft apart (jouw bestaande stijl), maar met comments */
+.postcoderow{
+  margin-top: clamp(18px, 3vw, 28px);
+  padding: 16px;
+  background: rgba(255,255,255,.75);
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+
+
+
+/* ===== Header base ===== */
+.site-header {
+  position: relative;
+  z-index: 10;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Desktop nav */
+.site-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+}
+
+/* Toggle button hidden by default (desktop-first) */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.nav-toggle__icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* Backdrop base (hidden) */
+.nav-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  transition: opacity 0.2s ease;
+}
+
+/* ===== Mobile layout ===== */
+@media (max-width: 740px) {
+  /* Show toggle */
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+  }
+
+  /* Hide desktop nav by default */
+  .site-nav:not(.is-open) {
+    display: none;
+  }
+
+  /* Witte lijst met groen */
+  .site-nav {
+    position: fixed;
+    top: 20vh;
+    left: 50%;
+    width: 260px;
+    max-width: 85vw;
+    background: #ffffff;
+    border: 2px solid #00703c;
+    border-radius: 8px;
+    padding: 1rem 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity 0.2s ease;
+    z-index: 40;
+    box-shadow: 0 8px 30px rgba(0,112,60,0.2);
+  }
+
+  .site-nav.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .site-nav a {
+    display: block;
+    padding: 0.8rem 1.2rem;
+    font-size: 1rem;
+    color: #00703c;
+    text-decoration: none;
+    text-align: center;
+    border-bottom: 1px solid #e0f0e0;
+    transition: background 0.1s;
+  }
+
+  .site-nav a:last-child {
+    border-bottom: none;
+  }
+
+  .site-nav a:hover,
+  .site-nav a:focus-visible {
+    background: #e8f5e8;
+    outline: none;
+  }
+
+  /* Open state */
+  body.is-menu-open {
+    overflow: hidden;
+  }
+
+  body.is-menu-open .nav-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Focus styles */
+.site-nav a:focus-visible {
+  outline: 2px solid #00703c;
+  outline-offset: 2px;
+}
+
+
+@media (max-width: 740px) {
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+  }
+
+  .site-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed;
+    top: 20vh;
+    left: 50%;
+    width: 260px;
+    max-width: 85vw;
+    background: #ffffff;
+    border: 2px solid #00703c;
+    color: #000;
+    border-radius: 8px;
+    padding: 1rem 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+    transition: opacity 0.2s ease;
+    z-index: 40;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    gap: 0;
+    align-items: stretch;
+  }
+
+  /* ... rest hetzelfde ... */
+}
+
+
+
+
+
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+
+
+
+
+
+
+
